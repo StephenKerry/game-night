@@ -1,6 +1,6 @@
-export const getTasks = async () => {
+export const getGames = async () => {
     const response = await fetch(
-        `http://localhost:8080/api/tasks`, {
+        `http://localhost:8080/api/games`, {
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
@@ -9,9 +9,9 @@ export const getTasks = async () => {
     return response.json();
 };
 
-export const addTask = async(data) => {
+export const addGame = async(data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks`,
+        `http://localhost:8080/api/games`,
         {
             method: 'POST',
             headers: {
@@ -25,9 +25,9 @@ export const addTask = async(data) => {
 };
 
 
-export const deleteTask = async (id) => {
+export const deleteGame = async (id) => {
     const res =  fetch(
-        `http://localhost:8080/api/tasks/${id}`,
+        `http://localhost:8080/api/games/${id}`,
         {
             method: 'DELETE',
             headers: {
@@ -39,9 +39,9 @@ export const deleteTask = async (id) => {
 };
 
 
-export const updateTask = async (data) => {
+export const updateGame = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks/${data._id}`,
+        `http://localhost:8080/api/games/${data._id}`,
         {
             method: 'PUT',
             headers: {
