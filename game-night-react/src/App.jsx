@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import Header from "./components/SiteHeader";
 import LoginPage from "./pages/loginPage";
 import SignupPage from "./pages/signupPage";
-import TasksPage from "./pages/tasksPage";
+import TasksPage from "./pages/gamesPage";
 import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
