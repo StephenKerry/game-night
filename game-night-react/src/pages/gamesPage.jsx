@@ -97,6 +97,7 @@ function GamesPage() {
               maxPlayers={game.maxPlayers}
               played={game.played}
               key={game._id}
+              game={game}
               markPlayed={() => playedHandler(index)}
               deleteGame={() => deleteHandler(index)}
             />
