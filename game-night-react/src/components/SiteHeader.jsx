@@ -17,14 +17,14 @@ const Header = () => {
             to="/"
             sx={{ color: "inherit", textDecoration: "none", fontWeight: "bold" }}
           >
-            Tasky
+            Game Night
           </Typography>
 
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
             {context.isAuthenticated ? (
               <>
-                <Button color="inherit" component={Link} to="/tasks">
-                  Tasks
+                <Button color="inherit" component={Link} to="/games">
+                  Games
                 </Button>
                 <Button color="inherit" component={Link} to="/profile">
                   Profile
@@ -74,4 +74,3 @@ const Header = () => {
 };
 
 export default Header;
-
