@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 
-const Task = (props) => {
+const Game = (props) => {
 
     return (
         <Grid
@@ -17,7 +17,7 @@ const Task = (props) => {
         >
             <Card
                 sx={{
-                    backgroundColor: props.done ? 'lightgrey' : 'lightblue',
+                    backgroundColor: props.played ? 'lightgrey' : 'lightblue',
                     padding: '20px'
                 }}
             >
@@ -44,7 +44,23 @@ const Task = (props) => {
                             variant="subtitle2"
                             color="text.primary"
                         >
-                            Due: {props.deadline}
+                            Released: {new Date(props.releaseDate).toLocaleDateString()}
+                        </Typography>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            padding: '10px'
+                        }}
+                    >
+                        <Typography
+                            component="p"
+                            variant="subtitle2"
+                            color="text.primary"
+                        >
+                            {props.platform} - Up to {props.maxPlayers} players
                         </Typography>
                     </Box>
 
@@ -57,12 +73,8 @@ const Task = (props) => {
                         }}
                     >
                         <Chip
-                            label={props.priority}
-                            sx={{
-                                backgroundColor: 
-                                    props.priority === "Low" ? 'green' :
-                                    props.priority === "Medium" ? 'goldenrod' : 'red'
-                            }}
+                            label={props.genre}
+                            color="primary"
                         />
                     </Box>
 
@@ -86,16 +98,16 @@ const Task = (props) => {
                         variant="contained"
                         size="small"
                         color="success"
-                        onClick={props.markDone}
+                        onClick={props.markPlayed}
                     >
-                        Done
+                        Played
                     </Button>
 
                     <Button
                         variant="contained"
                         size="small"
                         color="error"
-                        onClick={props.deleteTask}
+                        onClick={props.deleteGame}
                     >
                         Delete
                     </Button>
@@ -107,4 +119,4 @@ const Task = (props) => {
 
 }
 
-export default Task;
+export default Game;
