@@ -7,6 +7,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
+import { Link } from 'react-router';
 
 const Game = (props) => {
 
@@ -101,6 +102,16 @@ const Game = (props) => {
                         onClick={props.markPlayed}
                     >
                         Played
+                    </Button>
+
+                    <Button
+                        variant="contained"
+                        size="small"
+                        component={Link}
+                        to={`/games/${props.game._id}/edit`}
+                        state={{ game: props.game }}
+                    >
+                        Edit
                     </Button>
 
                     <Button
