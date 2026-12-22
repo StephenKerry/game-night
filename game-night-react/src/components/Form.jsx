@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 
 
-const AddTaskForm = (props) => {
+const AddGameForm = (props) => {
 
     return (
         <Box
@@ -19,7 +19,7 @@ const AddTaskForm = (props) => {
                     required
                     id="outlined-required"
                     name="title"
-                    label="Task Title"
+                    label="Game Title"
                     slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 />
@@ -28,8 +28,8 @@ const AddTaskForm = (props) => {
             <div>
                 <TextField
                     required
-                    name="deadline"
-                    label="Deadline"
+                    name="releaseDate"
+                    label="Release Date"
                     slotProps={{ inputLabel: { shrink: true } }}
                     type="date"
                     onChange={(event) => props.change(event)}
@@ -40,23 +40,54 @@ const AddTaskForm = (props) => {
                 <TextField
                     required
                     select
-                    name="priority"
-                    label="Priority"
-                    defaultValue={"Low"}
+                    name="genre"
+                    label="Genre"
+                    defaultValue={"Party"}
                     slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 >
-                    <MenuItem key={"Low"} value={"Low"}> Low </MenuItem>
-                    <MenuItem key={"Medium"} value={"Medium"}> Medium </MenuItem>
-                    <MenuItem key={"High"} value={"High"}> High </MenuItem>
+                    <MenuItem key={"Party"} value={"Party"}> Party </MenuItem>
+                    <MenuItem key={"Shooter"} value={"Shooter"}> Shooter </MenuItem>
+                    <MenuItem key={"Racing"} value={"Racing"}> Racing </MenuItem>
+                    <MenuItem key={"Sports"} value={"Sports"}> Sports </MenuItem>
+                    <MenuItem key={"Survival"} value={"Survival"}> Survival </MenuItem>
+                    <MenuItem key={"Strategy"} value={"Strategy"}> Strategy </MenuItem>
                 </TextField>
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    select
+                    name="platform"
+                    label="Platform"
+                    defaultValue={"PC"}
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    onChange={(event) => props.change(event)}
+                >
+                    <MenuItem key={"PC"} value={"PC"}> PC </MenuItem>
+                    <MenuItem key={"PlayStation"} value={"PlayStation"}> PlayStation </MenuItem>
+                    <MenuItem key={"Xbox"} value={"Xbox"}> Xbox </MenuItem>
+                    <MenuItem key={"Switch"} value={"Switch"}> Switch </MenuItem>
+                </TextField>
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    name="maxPlayers"
+                    label="Max Players"
+                    type="number"
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    onChange={(event) => props.change(event)}
+                />
             </div>
 
             <div>
                 <TextField
                     name="description"
                     id="outlined-multiline-static"
-                    label="Task Details"
+                    label="Game Details"
                     slotProps={{ inputLabel: { shrink: true } }}
                     multiline
                     rows={4}
@@ -75,7 +106,7 @@ const AddTaskForm = (props) => {
                         width: '95%'
                     }}
                 >
-                    Add Task
+                    Add Game
                 </Button>
             </div>
         </Box>
@@ -83,4 +114,4 @@ const AddTaskForm = (props) => {
     )
 };
 
-export default AddTaskForm;
+export default AddGameForm;
