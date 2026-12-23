@@ -25,12 +25,16 @@ const AddGameForm = (props) => {
                 />
             </div>
 
-            <div>
+                       <div>
                 <TextField
                     required
                     name="releaseDate"
                     label="Release Date"
-                    slotProps={{ inputLabel: { shrink: true } }}
+                    helperText="Can't be in the future"
+                    slotProps={{
+                        inputLabel: { shrink: true },
+                        htmlInput: { max: new Date().toISOString().slice(0, 10) }
+                    }}
                     type="date"
                     onChange={(event) => props.change(event)}
                 />
@@ -72,17 +76,20 @@ const AddGameForm = (props) => {
                 </TextField>
             </div>
 
-            <div>
+                        <div>
                 <TextField
                     required
                     name="maxPlayers"
                     label="Max Players"
                     type="number"
-                    slotProps={{ inputLabel: { shrink: true } }}
+                    helperText="Whole number from 1 to 100"
+                    slotProps={{
+                        inputLabel: { shrink: true },
+                        htmlInput: { min: 1, max: 100, step: 1 }
+                    }}
                     onChange={(event) => props.change(event)}
                 />
             </div>
-
             <div>
                 <TextField
                     name="description"
