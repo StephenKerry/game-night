@@ -91,8 +91,10 @@ const Game = (props) => {
 
                 <CardActions
                     sx={{
-                        justifyContent: 'space-between',
-                        padding: '20px'
+                        justifyContent: 'center',
+                        padding: '20px',
+                        flexWrap: 'wrap',
+                        rowGap: 1
                     }}
                 >
                     <Button
@@ -102,6 +104,15 @@ const Game = (props) => {
                         onClick={props.markPlayed}
                     >
                         Played
+                    </Button>
+
+                    <Button
+                        variant="outlined"
+                        size="small"
+                        component={Link}
+                        to={`/games/${props.game._id}`}
+                    >
+                        More Info
                     </Button>
 
                     <Button
