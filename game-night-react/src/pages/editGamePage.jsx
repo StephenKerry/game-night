@@ -67,12 +67,16 @@ const EditGamePage = () => {
                     onChange={formChangeHandler}
                 />
 
-                <TextField
+                               <TextField
                     required
                     name="releaseDate"
                     label="Release Date"
                     type="date"
-                    slotProps={{ inputLabel: { shrink: true } }}
+                    helperText="Can't be in the future"
+                    slotProps={{
+                        inputLabel: { shrink: true },
+                        htmlInput: { max: new Date().toISOString().slice(0, 10) }
+                    }}
                     value={formState.releaseDate}
                     onChange={formChangeHandler}
                 />
@@ -107,11 +111,15 @@ const EditGamePage = () => {
                     <MenuItem key={"Switch"} value={"Switch"}> Switch </MenuItem>
                 </TextField>
 
-                <TextField
+                                <TextField
                     required
                     name="maxPlayers"
                     label="Max Players"
                     type="number"
+                    helperText="Whole number from 1 to 100"
+                    slotProps={{
+                        htmlInput: { min: 1, max: 100, step: 1 }
+                    }}
                     value={formState.maxPlayers}
                     onChange={formChangeHandler}
                 />
