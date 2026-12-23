@@ -76,3 +76,25 @@ export const signup = async (username, password) => {
     });
     return response.json();
 };
+
+export const getGame = (args) => {
+    const [, idPart] = args.queryKey;
+    const { id } = idPart;
+    return fetch(
+        `http://localhost:8080/api/games/${id}`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    ).then((response) => {
+        if (!response.ok) {
+            return response.json().then((error) => {
+                throw new Error(error.msg || "Something went wrong");
+            });
+        }
+        return response.json();
+    })
+    .catch((error) => {
+        throw error
+    });
+};
