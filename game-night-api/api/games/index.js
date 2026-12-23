@@ -4,13 +4,22 @@ import asyncHandler from 'express-async-handler';
 
 const router = express.Router(); // eslint-disable-line
 
-
+// Get a user's games
 router.get('/', async (req, res) => {
     const games = await Game.find({ userId: `${req.user._id}`});
     res.status(200).json(games);
 });
 
+// Get game details
+router.get('/:id', async (req, res) => {
+    const game = await Game.findOne({ _id: req.params.id, userId: `${req.user._id}` });
+    if (!game) {
+        return res.status(404).json({ code: 404, msg: 'Game not found' });
+    }
+    res.status(200).json(game);
+});
 
+// create a game
 router.post('/', asyncHandler(async (req, res) => {
     const newGame = req.body;
     newGame.userId = req.user._id;
@@ -18,12 +27,12 @@ router.post('/', asyncHandler(async (req, res) => {
     res.status(201).json(game);
 }));
 
-
+// Update Game
 router.put('/:id', async (req, res) => {
     if (req.body._id) delete req.body._id;
     const result = await Game.updateOne({
         _id: req.params.id,
-    }, req.body);
+    }, req.body, { runValidators: true });
     if (result.matchedCount) {
         res.status(200).json({ code: 200, msg: 'Game Updated Successfully' });
     } else {
@@ -31,7 +40,7 @@ router.put('/:id', async (req, res) => {
     }
 });
 
-
+// delete Game
 router.delete('/:id', async (req, res) => {
     const result = await Game.deleteOne({
         _id: req.params.id,
