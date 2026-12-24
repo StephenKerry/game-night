@@ -1,14 +1,14 @@
 import Game from '../components/Game';
 import AddGameForm from '../components/Form';
-import { useState, useEffect } from 'react';
-import { getGames, addGame, deleteGame, updateGame } from "../api/games-api";
+import { useState, useEffect, useContext } from 'react';
+import { TonightContext } from '../contexts/tonightContext';
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
 function GamesPage() {
 
   const [gameState, setGameState] = useState({ games: [] });
-
+  const { removeFromTonight } = useContext(TonightContext);
   useEffect(() => {
     getGames().then(games => {
       setGameState({ games: games });
@@ -31,9 +31,10 @@ function GamesPage() {
     setGameState({ games });
   }
 
-  const deleteHandler = (gameIndex) => {
+    const deleteHandler = (gameIndex) => {
     const games = [...gameState.games];
     const id = games[gameIndex]._id;
+    removeFromTonight(games[gameIndex]);
     games.splice(gameIndex, 1);
     deleteGame(id);
     setGameState({ games });

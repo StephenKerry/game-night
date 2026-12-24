@@ -8,8 +8,12 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import { Link } from 'react-router';
+import { useContext } from 'react';
+import { TonightContext } from '../contexts/tonightContext';
 
 const Game = (props) => {
+    const { tonight, addToTonight } = useContext(TonightContext);
+    const onTonight = tonight.includes(props.game._id);
 
     return (
         <Grid
@@ -113,6 +117,16 @@ const Game = (props) => {
                         to={`/games/${props.game._id}`}
                     >
                         More Info
+                    </Button>
+
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="secondary"
+                        disabled={onTonight}
+                        onClick={() => addToTonight(props.game)}
+                    >
+                        {onTonight ? "On Tonight" : "Add to Tonight"}
                     </Button>
 
                     <Button
