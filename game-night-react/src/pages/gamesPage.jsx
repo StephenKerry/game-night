@@ -2,6 +2,7 @@ import Game from '../components/Game';
 import AddGameForm from '../components/Form';
 import { useState, useEffect, useContext } from 'react';
 import { TonightContext } from '../contexts/tonightContext';
+import { getGames, addGame, deleteGame, updateGame } from "../api/games-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 

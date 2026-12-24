@@ -7,15 +7,23 @@ const Header = () => {
   const context = useContext(AuthContext);
   const navigate = useNavigate();
 
+  // added in Header links that turn cyan when you hover over them
+  const navButtonStyle = {
+    "&:hover": {
+      color: "#00e5ff",
+      backgroundColor: "rgba(255, 255, 255, 0.1)"
+    }
+  };
+
   return (
-    <AppBar position="static" elevation={0} sx={{ bgcolor: "#4f4f4f", mb: '1em'}}>
+    <AppBar position="static" elevation={0} sx={{ bgcolor: "#1a1a2e", borderBottom: "3px solid #9c27b0", mb: '1em'}}>
       <Toolbar sx={{ justifyContent: "space-between" }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
           <Typography
             variant="h5"
             component={Link}
             to="/"
-            sx={{ color: "inherit", textDecoration: "none", fontWeight: "bold" }}
+            sx={{ color: "#00e5ff", textDecoration: "none", fontWeight: "bold", fontFamily: "'Arial Black', sans-serif" }}
           >
             Game Night
           </Typography>
@@ -23,22 +31,22 @@ const Header = () => {
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
             {context.isAuthenticated ? (
               <>
-                <Button color="inherit" component={Link} to="/games">
+                <Button color="inherit" sx={navButtonStyle} component={Link} to="/games">
                   Games
                 </Button>
-                <Button color="inherit" component={Link} to="/tonight">
+                <Button color="inherit" sx={navButtonStyle} component={Link} to="/tonight">
                   Tonight
                 </Button>
-                <Button color="inherit" component={Link} to="/profile">
+                <Button color="inherit" sx={navButtonStyle} component={Link} to="/profile">
                   Profile
                 </Button>
               </>
             ) : (
               <>
-                <Button color="inherit" component={Link} to="/login">
+                <Button color="inherit" sx={navButtonStyle} component={Link} to="/login">
                   Login
                 </Button>
-                <Button color="inherit" component={Link} to="/signup">
+                <Button color="inherit" sx={navButtonStyle} component={Link} to="/signup">
                   Signup
                 </Button>
               </>
@@ -53,6 +61,7 @@ const Header = () => {
               <Button
                 color="inherit"
                 variant="outlined"
+                sx={navButtonStyle}
                 onClick={() => context.signout()}
               >
                 Sign out
@@ -64,6 +73,7 @@ const Header = () => {
               <Button
                 color="inherit"
                 variant="outlined"
+                sx={navButtonStyle}
                 onClick={() => navigate("/login")}
               >
                 Login
