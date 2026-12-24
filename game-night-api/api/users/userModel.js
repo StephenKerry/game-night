@@ -6,7 +6,11 @@ const Schema = mongoose.Schema;
 
 const UserSchema = new Schema({
   username: { type: String, unique: true, required: true},
-  password: {type: String, required: true }
+  password: {type: String, required: true },
+  tonight: [{
+    type: Schema.Types.ObjectId,
+    ref: 'Game'
+  }]
 });
 
 UserSchema.methods.comparePassword = async function (passw) { 
