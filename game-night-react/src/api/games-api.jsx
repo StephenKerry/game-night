@@ -98,3 +98,56 @@ export const getGame = (args) => {
         throw error
     });
 };
+export const getTonight = async () => {
+    const response = await fetch(
+        `http://localhost:8080/api/games/tonight`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return response.json();
+};
+
+export const addToTonight = async (id) => {
+    const res = await fetch(
+        `http://localhost:8080/api/games/tonight`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
+            },
+            body: JSON.stringify({ id: id })
+        }
+    )
+    return res.json();
+};
+
+export const removeFromTonight = async (id) => {
+    const res = await fetch(
+        `http://localhost:8080/api/games/tonight/${id}`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return res.json();
+};
+
+export const clearTonight = async () => {
+    const res = await fetch(
+        `http://localhost:8080/api/games/tonight`,
+        {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
+            },
+            body: JSON.stringify({ tonight: [] })
+        }
+    )
+    return res.json();
+};
