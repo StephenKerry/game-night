@@ -2,6 +2,9 @@ import { useParams, useNavigate } from "react-router";
 import { useQuery } from '@tanstack/react-query';
 import { getGame } from "../api/games-api";
 import Spinner from '../components/spinner';
+import GenreIcon from '../components/genreIcon';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import GroupsIcon from '@mui/icons-material/Groups';
 import { Container, Paper, Typography, Chip, Stack, Button } from "@mui/material";
 
 const GameDetailsPage = () => {
@@ -24,22 +27,24 @@ const GameDetailsPage = () => {
 
     return (
         <Container maxWidth="sm" sx={{ mt: 4 }}>
-            <Paper sx={{ padding: '30px', textAlign: 'center' }}>
+            <Paper sx={{ padding: '30px', textAlign: 'center', borderRadius: '20px' }}>
                 <Typography variant="h3" component="h2" gutterBottom>
                     {game.title}
                 </Typography>
 
                 <Stack direction="row" spacing={1} sx={{ justifyContent: 'center', mb: 3 }}>
-                    <Chip label={game.genre} color="primary" />
+                    <Chip icon={<GenreIcon genre={game.genre} />} label={game.genre} color="primary" />
                     <Chip label={game.platform} />
                     <Chip label={game.played ? "Played" : "Not played yet"} color={game.played ? "success" : "default"} />
                 </Stack>
 
-                <Typography variant="h6">
+                <Typography variant="h6" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
+                    <CalendarMonthIcon />
                     Released: {new Date(game.releaseDate).toLocaleDateString()}
                 </Typography>
 
-                <Typography variant="h6" gutterBottom>
+                <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
+                    <GroupsIcon />
                     Up to {game.maxPlayers} players
                 </Typography>
 
