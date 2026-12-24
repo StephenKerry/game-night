@@ -45,10 +45,10 @@ const TonightPage = () => {
                     <Grid container spacing={5} sx={{ justifyContent: "center" }}>
                         {games.map((game) => (
                             <Grid key={game._id} size={{ xs: 12, md: 4 }}>
-                                <Card sx={{ backgroundColor: 'lightyellow', padding: '20px' }}>
+                                                                                           <Card sx={{ backgroundColor: '#ccf7ff', padding: '20px', borderRadius: '20px' }}>
                                     <CardHeader
                                         title={game.title}
-                                        sx={{ backgroundColor: 'white', borderRadius: '3px', textAlign: 'center' }}
+                                        sx={{ backgroundColor: '#1a1a2e', color: 'white', borderRadius: '12px', textAlign: 'center' }}
                                     />
                                     <CardContent>
                                         <Typography align="center" variant="subtitle2">

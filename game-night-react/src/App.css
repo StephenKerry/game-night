@@ -2,4 +2,21 @@ body {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  background-color: #2e2b45;
+  color: white;
+}
+
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.MuiTextField-root {
+  background-color: white;
+  border-radius: 4px;
+}
+
+a {
+  color: #00e5ff;
 }

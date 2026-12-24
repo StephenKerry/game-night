@@ -20,17 +20,19 @@ const Game = (props) => {
             key={props.id}
             size={{ xs: 12, md: 4 }}
         >
-            <Card
+                       <Card
                 sx={{
-                    backgroundColor: props.played ? 'lightgrey' : 'lightblue',
-                    padding: '20px'
+                    backgroundColor: props.played ? 'lightgrey' : '#e1d9ff',
+                    padding: '20px',
+                    borderRadius: '20px'
                 }}
             >
                 <CardHeader
                     title={props.title}
                     sx={{
-                        backgroundColor: 'white',
-                        borderRadius: '3px',
+                        backgroundColor: '#1a1a2e',
+                        color: 'white',
+                        borderRadius: '12px',
                         padding: '20px',
                         textAlign: 'center'
                     }}
