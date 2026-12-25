@@ -1,16 +1,17 @@
-# React + Vite
+# Game Night
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack MERN  designed app for planning game nights with friends based off the task app created from the labs. Users keep a library of their multiplayer games and pick which ones to play at their next game night.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Sign up and log in. each user only sees their own games
+- Add, edit, delete and view games, and mark them as played
+- Game cards coloured by platform with red blue green and purple , with genre icons
+- Game details page using `useQuery`
+- Custom validators: release date can't be in the future; max players must be a whole number from 1 to 100
+- a Tonight list page: add games to tonight's list, view them on their own page, remove one or clear the list (stored with React Context and saved in MongoDB)
+- Profile page with some stats: games in library, games played and games on tonight's list
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

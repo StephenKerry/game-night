@@ -7,9 +7,23 @@ import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
+import Avatar from '@mui/material/Avatar';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import VideogameAssetIcon from '@mui/icons-material/VideogameAsset';
+import GroupsIcon from '@mui/icons-material/Groups';
+import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import { Link } from 'react-router';
 import { useContext } from 'react';
 import { TonightContext } from '../contexts/tonightContext';
+import GenreIcon from './genreIcon';
+
+// adiing in a Card colour for each platform
+const platformColours = {
+    PC: '#e1d9ff',
+    Switch: '#ff8a80',
+    Xbox: '#69f0ae',
+    PlayStation: '#82b1ff'
+};
 
 const Game = (props) => {
     const { tonight, addToTonight } = useContext(TonightContext);
@@ -20,66 +34,67 @@ const Game = (props) => {
             key={props.id}
             size={{ xs: 12, md: 4 }}
         >
-                       <Card
+            <Card
                 sx={{
-                    backgroundColor: props.played ? 'lightgrey' : '#e1d9ff',
+                    backgroundColor: props.played ? 'lightgrey' : platformColours[props.platform],
                     padding: '20px',
                     borderRadius: '20px'
                 }}
             >
                 <CardHeader
+                    avatar={
+                        <Avatar sx={{ backgroundColor: '#9c27b0' }}>
+                            <SportsEsportsIcon />
+                        </Avatar>
+                    }
                     title={props.title}
+                    slotProps={{ title: { variant: 'h6' } }}
                     sx={{
                         backgroundColor: '#1a1a2e',
                         color: 'white',
                         borderRadius: '12px',
-                        padding: '20px',
-                        textAlign: 'center'
+                        padding: '20px'
                     }}
                 />
 
                 <CardContent>
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            justifyContent: 'center',
-                            padding: '10px'
-                        }}
+                    <Typography
+                        component="p"
+                        variant="subtitle2"
+                        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, padding: '5px' }}
                     >
-                        <Typography
-                            component="p"
-                            variant="subtitle2"
-                            color="text.primary"
-                        >
-                            Released: {new Date(props.releaseDate).toLocaleDateString()}
-                        </Typography>
-                    </Box>
+                        <CalendarMonthIcon fontSize="small" />
+                        Released: {new Date(props.releaseDate).toLocaleDateString()}
+                    </Typography>
 
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            justifyContent: 'center',
-                            padding: '10px'
-                        }}
+                    <Typography
+                        component="p"
+                        variant="subtitle2"
+                        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, padding: '5px' }}
                     >
-                        <Typography
-                            component="p"
-                            variant="subtitle2"
-                            color="text.primary"
-                        >
-                            {props.platform} - Up to {props.maxPlayers} players
-                        </Typography>
-                    </Box>
+                        <VideogameAssetIcon fontSize="small" />
+                        {props.platform}
+                    </Typography>
+
+                    <Typography
+                        component="p"
+                        variant="subtitle2"
+                        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, padding: '5px' }}
+                    >
+                        <GroupsIcon fontSize="small" />
+                        Up to {props.maxPlayers} players
+                    </Typography>
 
                     <Box
                         sx={{
                             display: 'flex',
                             justifyContent: 'center',
                             padding: '10px',
-                            mb: '20px'
+                            mb: '10px'
                         }}
                     >
                         <Chip
+                            icon={<GenreIcon genre={props.genre} />}
                             label={props.genre}
                             color="primary"
                         />
